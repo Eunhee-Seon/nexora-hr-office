@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="채용팀 AI 직원 여섯 명이 일하는 3D 사무실 체험판. 지원자는 모두 가상입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채용팀 사무실</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="./ui/style.css">
+<script type="importmap">{"imports":{"three":"./ui/three/three.module.js"}}</script>
+</head>
+<body>
+<script src="demo.js"></script>
+<div class="demobar"><p><b>체험판</b> 채용팀 AI 직원 여섯 명이 일하는 사무실입니다. NEXORA와 지원자는 모두 가상이며, 눌러 본 내용은 새로고침하면 처음으로 돌아갑니다.</p><div><button data-try="run">AI 직원에게 일 시키기</button><button data-view="letters">지원자 메시지 보기</button><button data-view="appr">결재해 보기</button><button data-try="decor">사무실 꾸미기</button></div></div>
+<header class="top">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#101E4A"/><path d="M20 8L31 14V26L20 32L9 26V14Z" fill="none" stroke="#FFB800" stroke-width="2.6" stroke-linejoin="round"/><path d="M9.5 14.3L20 20L30.5 14.3M20 20V31.5" stroke="#FFB800" stroke-width="2.6"/></svg>
+  <h1 id="name">채용팀</h1>
+  <nav aria-label="화면"><button data-view="office" aria-current>사무실</button><button data-view="appr">결재함<span class="n" id="napp" hidden></span></button><button data-view="report">보고서</button><button data-view="letters">후보자 메시지</button><button data-view="log">업무 기록</button><button data-view="rules">업무 기준</button></nav>
+  <div class="status" id="status"><i></i><span id="state" role="status">사무실을 여는 중</span><button class="btn" id="stop" hidden>멈추기</button></div>
+</header>
+<main id="officeview">
+  <div id="office"><div id="flat"></div>
+    <div class="tools"><button id="zin" aria-label="크게">+</button><button id="zout" aria-label="작게">−</button><button id="zhome">전체 보기</button><button id="decorate" class="mango" aria-pressed="false">사무실 꾸미기</button></div>
+    <button id="order">업무 지시하기</button>
+  </div>
+  <aside id="panel" hidden>
+    <div id="person" hidden>
+      <button class="x" data-close aria-label="닫기">×</button>
+      <div class="who" id="who"></div>
+      <div id="doing"></div>
+      <div id="jobs"></div>
+      <h3 id="sayh">직접 말로 시키기</h3>
+      <textarea id="text" aria-label="시킬 일"></textarea>
+      <div class="row"><label id="resumebox"><input type="checkbox" id="resume">직전 대화에 이어서</label><button class="btn go" id="send">일 맡기기</button></div>
+      <div id="queue"></div><div id="files"></div>
+    </div>
+    <div id="decor" hidden>
+      <button class="x" data-close aria-label="닫기">×</button>
+      <h2>사무실 꾸미기</h2>
+      <div id="picked"></div>
+      <h3>가구 놓기</h3><div class="opts" id="kinds"></div><div id="shop"></div>
+      <div id="roomset"></div>
+      <button class="btn" id="reset">처음 모습으로 되돌리기</button>
+    </div>
+  </aside>
+</main>
+<main id="page" hidden></main>
+<dialog id="dlg"><header><b id="dt"></b><button class="btn" id="dx">닫기</button></header><div class="doc" id="dd"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="./ui/app.js"></script>
+</body>
+</html>
